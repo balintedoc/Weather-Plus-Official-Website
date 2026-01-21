@@ -1,0 +1,150 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  overflow: hidden;
+}
+
+#background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: #2c3e50;
+}
+
+.weather {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  transition: opacity 0.8s ease;
+}
+
+.weather.fade {
+  opacity: 0;
+}
+
+.weather.clouds {
+  background: linear-gradient(120deg, #bdc3c7, #2c3e50);
+}
+
+.weather.rain {
+  background: linear-gradient(120deg, #314755, #26a0da);
+}
+
+.weather.rain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 12px,
+    rgba(255,255,255,0.2) 14px
+  );
+  animation: rain 0.4s linear infinite;
+}
+
+.weather.snow {
+  background: linear-gradient(120deg, #83a4d4, #b6fbff);
+}
+
+.weather.snow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(white 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: snow 8s linear infinite;
+}
+
+.weather.thunderstorm {
+  background: linear-gradient(120deg, #141e30, #243b55);
+}
+
+.app {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
+  padding: 2rem;
+  border-radius: 20px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+}
+
+.title {
+  margin-bottom: 1rem;
+}
+
+.search {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search input {
+  flex: 1;
+  padding: 0.6rem;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+}
+
+.search button {
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: white;
+  font-weight: bold;
+}
+
+.card {
+  margin-top: 1.5rem;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.card.hidden {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.temp {
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+.error {
+  margin-top: 1rem;
+  color: #ffcccc;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes rain {
+  from { background-position: 0 0; }
+  to { background-position: 0 100%; }
+}
+
+@keyframes snow {
+  from { background-position: 0 0; }
+  to { background-position: 0 400px; }
+}
+
+@keyframes flash {
+  0%, 95% { opacity: 0; }
+  96% { opacity: 0.8; }
+  97% { opacity: 0; }
+  98% { opacity: 0.6; }
+  100% { opacity: 0; }
+}
